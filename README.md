@@ -44,7 +44,7 @@ typst compile file.typ --input USE_WIN=1
 
 ## Requirements
 
-1. [Typst](https://github.com/typst/typst#installation) 0.15.1 or later.
+1. [Typst](https://github.com/typst/typst#installation) 0.15.0 or later.
 2. Fonts: by default, the Windows/Office fonts Times New Roman, Arial, PMingLiU, DFKai-SB and Microsoft JhengHei UI are preferred. Missing fonts are replaced as described in [Font fallback](#font-fallback).
 
 On the first compilation, Typst downloads this package and its dependency [`@preview/cuti`](https://typst.app/universe/package/cuti) automatically.

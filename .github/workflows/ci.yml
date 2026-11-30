@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
 
 env:
-  # 與 typst.toml 的 compiler 一致；tytanic 0.4.1 內建 Typst 0.15.1
-  TYPST_VERSION: 0.15.1
+  # 範例以 typst.toml 的最低版本 compiler 編譯；tytanic 0.4.1 的測試則用內建的 Typst 0.15.1
+  TYPST_VERSION: 0.15.0
   TYTANIC_VERSION: 0.4.1
 
 jobs:

@@ -44,7 +44,7 @@ typst compile file.typ --input USE_WIN=1
 
 ## 環境需求
 
-1. [Typst](https://github.com/typst/typst#installation) 0.15.1 以上。
+1. [Typst](https://github.com/typst/typst#installation) 0.15.0 以上。
 2. 字型：預設優先使用 Windows／Office 內建的 Times New Roman、Arial、新細明體、標楷體、Microsoft JhengHei UI。缺少時會依[字型降級](#字型降級)改用其他字型。
 
 首次編譯時，Typst 會自動下載本套件與其依賴的 [`@preview/cuti`](https://typst.app/universe/package/cuti)。
