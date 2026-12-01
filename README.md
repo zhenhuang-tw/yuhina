@@ -68,7 +68,7 @@ On the first compilation, Typst downloads this package and its dependency [`@pre
 | `figure-style`   | Figure captions                           | `font: font-kai`                                             |
 | `footnote-style` | Footnotes                                 | `font: font-song`, `label-font: font-hei`                    |
 | `heading-style`  | Heading numbering and appearance          | `font: font-hei`, `large: false`                             |
-| `ref-style`      | Cross-references                          | `large: false` (must match `heading-style`)                  |
+| `ref-style`      | Cross-references                          | None                                                         |
 
 Parameters of `common-style`:
 
@@ -114,7 +114,7 @@ An author can be a string or a dictionary with `name` and `thanks` (`thanks` is 
 | 6     | ①         | (1)                |
 | 7     | no number | ①                  |
 
-Top-level numbers beyond ten continue as "拾壹、", "貳拾、" and so on. Cross-references print the full path: `@label` gives "壹、二、(三)" and `@label[見]` gives "見壹、二、(三)". References to figures, bibliography entries and other targets are not affected.
+Top-level numbers beyond ten continue as "拾壹、", "貳拾、" and so on. Cross-references print the full path: `@label` gives "壹、二、(三)" and `@label[見]` gives "見壹、二、(三)". References to figures, bibliography entries and other targets are not affected. The path follows the heading's own numbering: after `heading-style`, a heading renumbered with a string such as `set heading(numbering: "1.1")` is referenced in Typst's default format.
 
 Level-1 headings are centered and the other levels are left-aligned; unnumbered headings, such as the outline and bibliography titles, follow the same rule. The space below a heading equals the paragraph spacing, so a heading followed directly by another heading (e.g. "壹、" right before "一、") is spaced the same as a heading followed by body text. The spacing is computed at the body text size in effect where `heading-style` is applied; when applying the rules one by one, apply it after `text-style` and `par-style`.
 

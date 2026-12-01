@@ -3,7 +3,7 @@
 
 #import "fonts.typ": font-hei, font-kai, font-song, show-cn-fakebold-smart
 #import "title.typ": normalize-authors
-#import "heading.typ": heading-number, heading-path, in-outline
+#import "heading.typ": heading-numbering, heading-numbering-large, heading-path, in-outline
 
 // ============================================================
 // § 可個別套用的排版規則
@@ -106,7 +106,7 @@
 }
 
 // 標題：編號見 heading-number；外觀如下
-//   - large: 是否在最上層多加一層「Ch. 1」（由 large-note.typ 使用）
+//   - large: 是否在最上層多加一層「Ch. 1」，供分章的長篇文件使用
 //   - 第一層：置中，有無編號皆同；large 時第一層為「章」，另起新頁，有編號者字級大一號
 //   - 其餘層級：靠左
 //   - 間距：標題下方的間距等於內文段距（par.spacing）。標題後接內文時與原本相同；
@@ -121,7 +121,7 @@
   show heading: set text(font: font, weight: "bold")
   show heading: set block(below: par.spacing.to-absolute())
 
-  set heading(numbering: (..nums) => heading-number(nums.pos(), large: large))
+  set heading(numbering: if large { heading-numbering-large } else { heading-numbering })
 
   // 供 hfn 判斷是否位於目次內；包在 outline 外層，故不受 outline.entry 的自訂影響
   show outline: it => {
@@ -153,14 +153,19 @@
   body
 }
 
-// 交互參照：@label 指向有編號的標題時，輸出完整層級路徑，例如「壹、二、(三)」；
-// 以 @label[見] 傳入的補充文字會接在路徑前面。頁碼參照 ref(form: "page") 與
-// 其餘參照（含文獻引用）原樣交回。large 須與 heading-style 一致。
-#let ref-style(large: false, body) = {
+// 交互參照：@label 指向採 yuhina 編號的標題時，輸出完整層級路徑，例如「壹、二、(三)」；
+// 以 @label[見] 傳入的補充文字會接在路徑前面。
+// 是否有「Ch. 1」一層，由該標題的編號函式判斷，不必另行指定 large。
+// 在 heading-style 之後自訂編號的標題（如 set heading(numbering: "1.1")）、頁碼參照
+// ref(form: "page") 與其餘參照（含文獻引用）原樣交回，採 Typst 預設的格式。
+#let ref-style(body) = {
   show ref: it => {
     if it.form != "normal" { return it }
     let el = it.element
-    if el == none or el.func() != heading or el.numbering == none { return it }
+    if el == none or el.func() != heading { return it }
+    let large = if el.numbering == heading-numbering { false } else if el.numbering == heading-numbering-large {
+      true
+    } else { return it }
     let path = heading-path(counter(heading).at(el.location()), large: large)
     let supplement = if it.supplement == auto { none } else { it.supplement }
     link(el.location(), [#supplement#path])
@@ -175,7 +180,7 @@
 //   set 規則覆寫（例如段落縮排），較內層的 set 規則優先；
 //   需要更細的控制時，改為個別套用上列函式。
 //
-//   - large: 是否在最上層多加一層「Ch. 1」（由 large-note.typ 使用）
+//   - large: 是否在最上層多加一層「Ch. 1」，供分章的長篇文件使用
 //   - fonts: 覆寫字型的 dictionary，可用的鍵為 song、hei、kai，值為字型清單；
 //            未列出的鍵使用預設。例如 fonts: (song: ("Libertinus Serif", "Noto Serif CJK TC"))。
 //            song 用於內文與註腳，hei 用於標題與註腳編號，kai 用於區塊引用與圖說。
@@ -202,7 +207,7 @@
   show: figure-style.with(font: kai)
   show: footnote-style.with(font: song, label-font: hei)
   show: heading-style.with(font: hei, large: large)
-  show: ref-style.with(large: large)
+  show: ref-style
   body
 }
 
