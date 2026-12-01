@@ -18,6 +18,10 @@ Changes in how a document looks, such as a different fallback font or heading nu
 
 ## [Unreleased]
 
+### Added
+
+- `size` and `line-height` for `footnote-style`, for journal styles that specify footnotes as a font size plus a minimum line height (e.g. 9pt on 12pt).
+
 ### Changed
 
 - **Breaking:** `ref-style` no longer takes `large`. It tells from each heading's numbering whether the "Ch. 1" level is present, so it can no longer disagree with `heading-style`. Remove `large:` from any `ref-style.with(...)` call.

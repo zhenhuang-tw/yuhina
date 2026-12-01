@@ -66,7 +66,7 @@ typst compile file.typ --input USE_WIN=1
 | `quote-style`    | 區塊引用                 | `font: font-kai`                                             |
 | `list-style`     | 編號與項目清單           | 無                                                           |
 | `figure-style`   | 圖說                     | `font: font-kai`                                             |
-| `footnote-style` | 註腳                     | `font: font-song`、`label-font: font-hei`                    |
+| `footnote-style` | 註腳                     | `font: font-song`、`label-font: font-hei`、`size: none`、`line-height: none` |
 | `heading-style`  | 標題編號與外觀           | `font: font-hei`、`large: false`                             |
 | `ref-style`      | 交互參照                 | 無                                                           |
 
@@ -127,6 +127,16 @@ typst compile file.typ --input USE_WIN=1
 ```
 
 `hfn` 靠 `heading-style` 判斷是否位於目次內（`common-style` 已包含），個別套用規則時請確認有套用 `heading-style`。目次的 `outline.entry` 另有自訂也沒有影響；但只有 `outline` 會被處理，若在頁首等處以 `query(heading)` 重印標題，請自行避免重複產生註腳。
+
+### 註腳的字級與行高
+
+`footnote-style` 預設沿用 Typst 的註腳字級與 yuhina 的行距。期刊格式常以「字級＋最小行高」規定註腳，例如新細明體 9 級、最小行高 12pt，可傳入 `size` 與 `line-height`：
+
+```typst
+#show: footnote-style.with(size: 9pt, line-height: 12pt)
+```
+
+`line-height` 是相鄰兩行基線的距離；設定後，各則註腳之間也採相同行高。行內有較高的內容（如上標或行內公式）時，該行仍會撐開。
 
 ## 字型降級
 

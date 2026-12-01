@@ -66,7 +66,7 @@ On the first compilation, Typst downloads this package and its dependency [`@pre
 | `quote-style`    | Block quotes                              | `font: font-kai`                                             |
 | `list-style`     | Numbered and bulleted lists               | none                                                         |
 | `figure-style`   | Figure captions                           | `font: font-kai`                                             |
-| `footnote-style` | Footnotes                                 | `font: font-song`, `label-font: font-hei`                    |
+| `footnote-style` | Footnotes                                 | `font: font-song`, `label-font: font-hei`, `size: none`, `line-height: none` |
 | `heading-style`  | Heading numbering and appearance          | `font: font-hei`, `large: false`                             |
 | `ref-style`      | Cross-references                          | None                                                         |
 
@@ -127,6 +127,16 @@ A heading is copied verbatim into the outline, so a plain `#footnote` in a headi
 ```
 
 `hfn` relies on `heading-style` to know whether it is inside an outline (`common-style` includes it), so make sure `heading-style` is applied when applying the rules one by one. A custom `outline.entry` does not matter. Only `outline` is handled, though: if you reprint headings elsewhere, e.g. with `query(heading)` in a page header, avoid duplicating their footnotes yourself.
+
+### Footnote size and line height
+
+By default, `footnote-style` keeps Typst's footnote size and yuhina's line spacing. Journal styles often specify footnotes as a size plus a minimum line height, e.g. PMingLiU at 9pt with a 12pt minimum line height; pass `size` and `line-height` for that:
+
+```typst
+#show: footnote-style.with(size: 9pt, line-height: 12pt)
+```
+
+`line-height` is the distance between the baselines of adjacent lines; when it is set, consecutive footnotes are spaced by the same amount. A line with taller inline content, such as a superscript or an inline equation, still grows to fit it.
 
 ## Font fallback
 
