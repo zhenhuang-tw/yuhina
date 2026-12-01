@@ -39,7 +39,7 @@ typst compile file.typ --input USE_WIN=1
 
 ### Pitfalls when writing
 
-- Do not break a Chinese sentence across lines in the source. Typst treats the line break as a space and prints "甲， 乙".
+- Do not break a Chinese sentence across lines in the source. Typst treats the line break as a space and prints "甲， 乙". The exception is footnote text under `footnote-style` (included in `common-style`): there, a line break right after a Chinese character or full-width punctuation mark produces no space, so several citations can be written one per line. This applies only at the top level of the footnote; line breaks inside elements such as `strong` or `emph` still produce spaces.
 - Chinese text right after `@label` becomes part of the label name. Write `#ref(<label>)的` instead, or add a supplement after the label, such as `@label[見]`.
 
 ## Requirements

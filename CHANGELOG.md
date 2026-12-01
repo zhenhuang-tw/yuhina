@@ -26,6 +26,7 @@ Changes in how a document looks, such as a different fallback font or heading nu
 
 - **Breaking:** `ref-style` no longer takes `large`. It tells from each heading's numbering whether the "Ch. 1" level is present, so it can no longer disagree with `heading-style`. Remove `large:` from any `ref-style.with(...)` call.
 - References to headings that were renumbered after `heading-style`, e.g. with `set heading(numbering: "1.1")`, now use Typst's default format instead of a yuhina path that did not match the printed number.
+- In footnote text, a line break in the source right after a Chinese character or full-width punctuation mark no longer prints a space, so citations can be written one per line (moved from flamegold). Line breaks inside elements such as `strong` or `emph` are not affected.
 
 ## [0.2.0] - 2026-11-27
 
