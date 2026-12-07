@@ -120,15 +120,19 @@
     set par(leading: leading, spacing: leading)
 
     let loc = it.note.location()
+    let label = text(font: label-font)[#super[#counter(footnote).display(at: loc)]]
 
-    // 以 grid 切兩欄實現懸掛縮排；以 block 的 bottom inset 控制註腳間距
-    block(
+    // 以 grid 切兩欄實現懸掛縮排；以 block 的 bottom inset 控制註腳間距。
+    // 編號欄寬 1.25em；編號較寬（例如四位數或四個以上的星號）時，改為編號寬度加 0.2em，
+    // 以免編號壓到內文；三位數與三個星號以內仍為 1.25em，版面不變。
+    // 不用 auto：auto 會使各則內文的起點隨編號位數而不同。
+    context block(
       width: 100%,
       inset: (bottom: if line-height == none { 0.6em } else { 0pt }),
       grid(
-        columns: (1.25em, 1fr),
+        columns: (calc.max(1.25em.to-absolute(), measure(label).width + 0.2em.to-absolute()), 1fr),
         // Left: number, right: 內文
-        text(font: label-font)[#super[#counter(footnote).display(at: loc)]], strip-cjk-break(it.note.body),
+        label, strip-cjk-break(it.note.body),
       ),
     )
   }
