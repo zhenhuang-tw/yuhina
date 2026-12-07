@@ -67,7 +67,7 @@ typst compile file.typ --input USE_WIN=1
 | `list-style`     | 編號與項目清單           | 無                                                           |
 | `figure-style`   | 圖說                     | `font: font-kai`                                             |
 | `footnote-style` | 註腳                     | `font: font-song`、`label-font: font-hei`、`size: none`、`line-height: none` |
-| `heading-style`  | 標題編號與外觀           | `font: font-hei`、`large: false`                             |
+| `heading-style`  | 標題編號與外觀           | `font: font-hei`、`large: false`、`weight: "bold"`、`sizes: ()`（各層字級，如 `(18pt, 14pt)`） |
 | `ref-style`      | 交互參照                 | 無                                                           |
 
 `common-style` 的參數：

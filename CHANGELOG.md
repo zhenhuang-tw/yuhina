@@ -20,6 +20,7 @@ Changes in how a document looks, such as a different fallback font or heading nu
 
 ### Added
 
+- `weight` and `sizes` for `heading-style`: the heading weight (default `"bold"`) and an array of sizes per level, e.g. `(18pt, 14pt)` for journals that set headings in regular Kai at fixed sizes. Sizes are show-set rules, so later `show heading` rules that rewrite a heading still get them.
 - macOS support: `--input USE_MAC=1` limits the font lists to Times New Roman, Arial, Songti TC, Heiti TC and BiauKaiTC (downloaded in Font Book), plus the bundled Libertinus Serif. PingFang TC is not used, because Typst cannot read the format macOS 15 and later store it in.
 
 ### Changed

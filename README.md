@@ -67,7 +67,7 @@ On the first compilation, Typst downloads this package and its dependency [`@pre
 | `list-style`     | Numbered and bulleted lists               | none                                                         |
 | `figure-style`   | Figure captions                           | `font: font-kai`                                             |
 | `footnote-style` | Footnotes                                 | `font: font-song`, `label-font: font-hei`, `size: none`, `line-height: none` |
-| `heading-style`  | Heading numbering and appearance          | `font: font-hei`, `large: false`                             |
+| `heading-style`  | Heading numbering and appearance          | `font: font-hei`, `large: false`, `weight: "bold"`, `sizes: ()` (size per level, e.g. `(18pt, 14pt)`) |
 | `ref-style`      | Cross-references                          | None                                                         |
 
 Parameters of `common-style`:

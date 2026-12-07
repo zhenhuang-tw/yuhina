@@ -143,6 +143,11 @@
 
 // 標題：編號見 heading-number；外觀如下
 //   - large: 是否在最上層多加一層「Ch. 1」，供分章的長篇文件使用
+//   - weight: 標題粗細，預設粗體；例如期刊要求標楷體不加粗時傳入 "regular"
+//   - sizes: 各層字級的陣列，第一個元素為第一層，例如 (18pt, 14pt)；未列出或為 none 的層級
+//            沿用 Typst 預設（第一層 1.4em、第二層 1.2em、其餘同內文；large 時，有編號的章
+//            另外放大 1.25 倍）。以 show-set 規則實作，
+//            所以其後另寫的 show heading 轉換規則（例如改寫某個標題）仍會套用這些字級。
 //   - 第一層：置中，有無編號皆同；large 時第一層為「章」，另起新頁，有編號者字級大一號
 //   - 其餘層級：靠左
 //   - 間距：標題下方的間距等於內文段距（par.spacing）。標題後接內文時與原本相同；
@@ -153,8 +158,12 @@
 // 段距在套用 heading-style 之處以當時的內文字級換算為絕對長度，否則 em 會以標題字級
 // 計算。因此請在 text-style、par-style 之後套用（common-style 即是如此）；其後才改的
 // 字級或段距不會反映在標題間距上。
-#let heading-style(font: font-hei, large: false, body) = context {
-  show heading: set text(font: font, weight: "bold")
+#let heading-style(font: font-hei, large: false, weight: "bold", sizes: (), body) = context {
+  assert(
+    type(sizes) == array and sizes.all(s => s == none or type(s) == length),
+    message: "heading-style: sizes must be an array of lengths or none, e.g. (18pt, 14pt)",
+  )
+  show heading: set text(font: font, weight: weight)
   show heading: set block(below: par.spacing.to-absolute())
 
   set heading(numbering: if large { heading-numbering-large } else { heading-numbering })
@@ -186,7 +195,14 @@
     }
   }
 
-  body
+  // 各層字級：逐層包上 show-set 規則
+  sizes
+    .enumerate()
+    .fold(body, (acc, (i, size)) => {
+      if size == none { return acc }
+      show heading.where(level: i + 1): set text(size: size)
+      acc
+    })
 }
 
 // 交互參照：
