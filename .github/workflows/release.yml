@@ -1,14 +1,15 @@
 name: Release
 
-# 發版分兩段，且互不依賴：
+# 版本的發布分成兩段，互不依賴：
 #
 # 1. 手動執行（workflow_dispatch）：把 `git archive HEAD` 的內容推到 typst/packages 的 fork，
-#    建立分支 `<name>-<version>`。之後在 GitHub 網頁開 PR。審核若要求修改，補 commit 後
-#    再執行一次即可（會 force-push 同一個分支，PR 自動更新）。
+#    建立分支 `<name>-<version>`。之後在 GitHub 網頁開 PR。
+#    ※ 審核若要求修改，補 commit 後再執行一次即可（會 force-push 
+#       同一個分支，PR 自動更新）。
 # 2. 推送 tag（v*）：PR 合併後才打 tag；建立 GitHub Release，內容取自 CHANGELOG.md。
 #
-# 套件名稱與版本取自 typst.toml，所以同一份檔案可原封不動複製到其他 Typst 套件的 repo
-# （前提是該 repo 以 .gitattributes 的 export-ignore 排除不屬於套件的檔案）。
+# 以下的套件名稱與版本取自 typst.toml，所以本檔應可原封不動複製到其他套件的 repo
+# （前提是該 repo 業以 .gitattributes 的 export-ignore 排除不屬於套件的檔案）。
 
 on:
   push:
