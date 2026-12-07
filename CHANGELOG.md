@@ -29,6 +29,7 @@ Changes in how a document looks, such as a different fallback font or heading nu
 
 ### Fixed
 
+- `document-style` (and so `common-style`) no longer fails with "expected string, found content" when an author's name is content, such as `(name: [張三])`, which `title-block` already accepted. Names are converted to plain text for the PDF metadata, and authors without a name are left out.
 - `footnote-style` no longer lets a wide footnote marker, such as a four-digit number or a run of asterisks, run into the footnote text. The marker column stays 1.25em wide and only grows, to the marker's width plus 0.2em, when the marker does not fit; footnotes numbered up to 999 keep their current layout.
 
 ## [0.3.0] - 2026-12-01

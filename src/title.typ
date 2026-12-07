@@ -7,6 +7,21 @@
 // § 作者與標題區塊
 // ============================================================
 
+// 內容轉為純文字，供 PDF 中繼資料等只收字串之處使用（內部實作）。
+// 取出文字、空白與換行；其餘元素（如註腳）略去。
+#let plain-text(it) = {
+  if it == none { return "" }
+  if type(it) == str { return it }
+  if type(it) != content { return str(it) }
+  if it.func() in (linebreak, parbreak) or it == [ ] { return " " }
+  if it.func() == smartquote { return if it.double { "\"" } else { "'" } }
+  if it.func() == footnote { return "" }
+  if it.has("text") { return it.text }
+  if it.has("children") { return it.children.map(plain-text).join(default: "") }
+  if it.has("body") { return plain-text(it.body) }
+  ""
+}
+
 // 正規化 authors 為陣列（相容三種傳入方式：純字串、單一 dict、陣列）
 #let normalize-authors(authors) = if type(authors) == array { authors } else { (authors,) }
 

@@ -2,7 +2,7 @@
 // 可個別套用的排版規則、common-style 與 plain-links
 
 #import "fonts.typ": font-hei, font-kai, font-song, show-cn-fakebold-smart
-#import "title.typ": normalize-authors
+#import "title.typ": normalize-authors, plain-text
 #import "heading.typ": heading-numbering, heading-numbering-large, heading-path, in-outline
 
 // ============================================================
@@ -24,11 +24,12 @@
 //   ref-style        交互參照 / Cross-references
 // ============================================================
 
-// PDF 中繼資料：標題與作者
+// PDF 中繼資料：標題與作者。作者姓名可為字串或內容（與 title-block 相同），
+// 內容會轉為純文字，因為 PDF 的作者欄只收字串；沒有姓名者略去。
 #let document-style(title: "", authors: (), body) = {
-  let author-names = normalize-authors(authors).map(a => {
-    if type(a) == dictionary { a.at("name", default: "") } else { str(a) }
-  })
+  let author-names = normalize-authors(authors)
+    .map(a => plain-text(if type(a) == dictionary { a.at("name", default: "") } else { a }).trim())
+    .filter(n => n != "")
   set document(title: title, author: author-names)
   body
 }
