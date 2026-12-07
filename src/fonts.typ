@@ -36,9 +36,18 @@
 //   不列蘋方（PingFang TC）：macOS 15 起，系統內建的蘋方改以 Apple 自訂的 hvgl 格式儲存，
 //   Typst 無法讀取；可下載的標準格式版本在 macOS 26 已移除。
 // 編譯環境旗標（見上）。
-#let use-win = lower(sys.inputs.at("USE_WIN", default: "0")) in ("1", "true")
-#let use-mac = lower(sys.inputs.at("USE_MAC", default: "0")) in ("1", "true")
-#let use-linux = lower(sys.inputs.at("USE_LINUX", default: "0")) in ("1", "true")
+// 值只接受 1、true（開啟）與 0、false（關閉），不分大小寫；其他值直接報錯，以免打錯字而沒有生效。
+#let read-flag(name) = {
+  let value = lower(sys.inputs.at(name, default: "0"))
+  assert(
+    value in ("1", "true", "0", "false"),
+    message: "yuhina: " + name + " 的值只能是 1、true、0 或 false / " + name + " must be 1, true, 0 or false",
+  )
+  value in ("1", "true")
+}
+#let use-win = read-flag("USE_WIN")
+#let use-mac = read-flag("USE_MAC")
+#let use-linux = read-flag("USE_LINUX")
 #assert(
   (use-win, use-mac, use-linux).filter(x => x).len() <= 1,
   message: "yuhina: USE_WIN、USE_MAC 與 USE_LINUX 只能設定其中一個",

@@ -180,7 +180,7 @@ typst c file.typ --input USE_LINUX=1
 typst w file.typ --input USE_LINUX=1
 ```
 
-The flag value can be `1` or `true`. Without any flag, the full lists above are kept (with warnings for missing fonts); setting more than one is an error. The fonts used in each mode are:
+The flag value can be `1` or `true` (`0` and `false` mean unset); any other value is an error. Without any flag, the full lists above are kept (with warnings for missing fonts); setting more than one is an error. The fonts used in each mode are:
 
 | Use                       | `USE_WIN=1`                                   | `USE_MAC=1`                                             | `USE_LINUX=1`                                       |
 | ------------------------- | --------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------- |
