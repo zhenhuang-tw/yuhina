@@ -96,3 +96,46 @@ jobs:
           name: test-diffs
           path: tests/**/diff/
           if-no-files-found: ignore
+
+  macos-fonts:
+    # macOS 字型：確認 Typst 讀得到 USE_MAC=1 使用的系統字型，且範例只缺 BiauKaiTC
+    # （runner 未從字體簿下載）與需自行安裝的選用字型。
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Typst
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSfL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-aarch64-apple-darwin.tar.xz" \
+            | tar -xJ --strip-components=1 -C "$HOME/.local/bin" typst-aarch64-apple-darwin/typst
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Check that Typst finds the macOS fonts
+        run: |
+          typst fonts | grep -i -E 'songti|heiti|biaukai|times new roman|^arial$' || true
+          for family in "Songti TC" "Heiti TC" "Times New Roman" "Arial"; do
+            if ! typst fonts | grep -qx "$family"; then
+              echo "::error::Typst does not find $family"
+              exit 1
+            fi
+          done
+
+      - name: Install the package as @preview from git archive
+        run: |
+          version=$(grep -E '^version = ' typst.toml | sed -E 's/version = "(.*)"/\1/')
+          dest="$HOME/Library/Application Support/typst/packages/preview/yuhina/$version"
+          mkdir -p "$dest"
+          git archive HEAD | tar -x -C "$dest"
+
+      - name: Compile the example with USE_MAC=1
+        run: |
+          if ! typst compile examples/basic.typ out.pdf --input USE_MAC=1 2> warnings.txt; then
+            cat warnings.txt
+            exit 1
+          fi
+          cat warnings.txt
+          if grep 'unknown font family' warnings.txt | grep -v -i -E 'biaukaitc|taiwanpearl|zhuque'; then
+            echo "::error::unexpected missing fonts with USE_MAC=1"
+            exit 1
+          fi
