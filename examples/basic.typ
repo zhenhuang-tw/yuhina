@@ -2,7 +2,7 @@
 // 編譯：typst compile examples/basic.typ --input USE_WIN=1（Windows）
 //       typst compile examples/basic.typ --input USE_MAC=1（macOS）
 //       typst compile examples/basic.typ --input USE_LINUX=1（Linux）
-#import "@preview/yuhina:0.3.0": *
+#import "@preview/yuhina:0.4.0": *
 
 // 注意：中文句子請勿在原始碼中換行，否則 Typst 會在換行處插入空白。
 
