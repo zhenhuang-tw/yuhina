@@ -18,6 +18,15 @@ Changes in how a document looks, such as a different fallback font or heading nu
 
 ## [Unreleased]
 
+### Added
+
+- macOS support: `--input USE_MAC=1` limits the font lists to Times New Roman, Arial, Songti TC, Heiti TC and BiauKaiTC (downloaded in Font Book), plus the bundled Libertinus Serif. PingFang TC is not used, because Typst cannot read the format macOS 15 and later store it in.
+
+### Changed
+
+- Without a flag, the font lists now include Songti TC, Heiti TC and BiauKaiTC after the Windows fonts and before the Linux fallbacks, so documents on macOS use these fonts. On Windows and Linux without a flag, each causes one more `unknown font family` warning.
+- Songti TC counts as a CJK font with a real bold face, so it gets no fake bold when it is the first CJK font in the list.
+
 ### Fixed
 
 - `footnote-style` no longer lets a wide footnote marker, such as a four-digit number or a run of asterisks, run into the footnote text. The marker column stays 1.25em wide and only grows, to the marker's width plus 0.2em, when the marker does not fit; footnotes numbered up to 999 keep their current layout.

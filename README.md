@@ -4,7 +4,7 @@ English | [繁體中文](README.zh-TW.md)
 
 A shared typesetting base for Traditional Chinese documents in Taiwan, to be imported by [Typst](https://typst.app/) files. Compared with other Chinese typesetting packages, its distinguishing defaults are:
 
-1. It prefers the fonts that ship with the Taiwanese edition of Windows (the most widely used operating system in Taiwan), such as PMingLiU (新細明體), DFKai-SB (標楷體) and Microsoft JhengHei (微軟正黑體), and falls back to openly licensed fonts elsewhere.
+1. It prefers the fonts that ship with the Taiwanese edition of Windows (the most widely used operating system in Taiwan), such as PMingLiU (新細明體), DFKai-SB (標楷體) and Microsoft JhengHei (微軟正黑體), uses the built-in Songti TC and Heiti TC on macOS, and falls back to openly licensed fonts elsewhere.
 2. Headings use the six-level numbering common in Taiwanese documents, "壹、一、(一)", and cross-references print the full heading path, e.g. "見壹、二、(三)".
 
 It also provides inline styles, title and author blocks, and typesetting rules that can be applied one by one (page, paragraph, footnote, list, figure caption, and so on).
@@ -31,7 +31,7 @@ The name `yuhina` comes from the [Taiwan yuhina](https://en.wikipedia.org/wiki/T
 
 See [`examples/basic.typ`](examples/basic.typ) for a complete example.
 
-When compiling, add `--input USE_WIN=1` on Windows or `--input USE_LINUX=1` on Linux to avoid a flood of missing-font warnings (see [Compile commands](#compile-commands)):
+When compiling, add `--input USE_WIN=1` on Windows, `--input USE_MAC=1` on macOS or `--input USE_LINUX=1` on Linux to avoid a flood of missing-font warnings (see [Compile commands](#compile-commands)):
 
 ```powershell
 typst compile file.typ --input USE_WIN=1
@@ -140,20 +140,22 @@ By default, `footnote-style` keeps Typst's footnote size and yuhina's line spaci
 
 ## Font fallback
 
-Linux and other non-Windows systems usually lack the fonts above. (macOS support is not planned for now, so the fallback lists do not include macOS-only fonts such as Songti TC or PingFang TC.) Each font group (`font-song`, `font-hei`, `font-kai`, `font-yuan`, `font-fsong`) is a list in order of priority, and Typst picks, glyph by glyph, the first installed font that has the glyph. Missing fonts are skipped, but each missing family causes an `unknown font family` warning (the output is unaffected; see [Compile commands](#compile-commands) to avoid the warnings). On a system without the preferred fonts, the fallbacks apply in this order:
+macOS and Linux usually lack the Windows Chinese fonts above. macOS uses its built-in Songti TC and Heiti TC instead; Linux uses fallback fonts that you install yourself. Each font group (`font-song`, `font-hei`, `font-kai`, `font-yuan`, `font-fsong`) is a list in order of priority, and Typst picks, glyph by glyph, the first installed font that has the glyph. Missing fonts are skipped, but each missing family causes an `unknown font family` warning (the output is unaffected; see [Compile commands](#compile-commands) to avoid the warnings). On a system without the preferred fonts, the fallbacks apply in this order:
 
-| Use                             | Preferred (Windows/Office)                       | Fallback                                                                                                                         |
-| ------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Body text (Song)                | Times New Roman, PMingLiU                        | Libertinus Serif (bundled with Typst); Noto Serif CJK TC, Source Han Serif TC, Noto Serif TC                                     |
-| Headings (Hei)                  | Arial, Microsoft JhengHei UI                     | Libertinus Sans; Noto Sans CJK TC, Source Han Sans TC, Noto Sans TC                                                              |
-| Quotes and captions (Kai)       | Times New Roman, DFKai-SB                        | Latin as for Song; TW-MOE-Std-Kai (教育部標準楷書), TW-Kai (全字庫正楷體), LXGW WenKai TC; if none is installed, the Song fallbacks |
-| Rounded and Fangsong            | TaiwanPearl, Zhuque Fangsong (install yourself)  | Rounded: the Hei fallbacks; Fangsong: the Song fallbacks                                                                         |
+| Use                             | Preferred (Windows/Office)                       | Next (macOS)                                  | Fallback                                                                                                                         |
+| ------------------------------- | ------------------------------------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Body text (Song)                | Times New Roman, PMingLiU                        | Songti TC                                     | Libertinus Serif (bundled with Typst); Noto Serif CJK TC, Source Han Serif TC, Noto Serif TC                                     |
+| Headings (Hei)                  | Arial, Microsoft JhengHei UI                     | Heiti TC                                      | Libertinus Sans; Noto Sans CJK TC, Source Han Sans TC, Noto Sans TC                                                              |
+| Quotes and captions (Kai)       | Times New Roman, DFKai-SB                        | BiauKaiTC (download it in Font Book)          | Latin as for Song; TW-MOE-Std-Kai (教育部標準楷書), TW-Kai (全字庫正楷體), LXGW WenKai TC; if none is installed, Song |
+| Rounded and Fangsong            | TaiwanPearl, Zhuque Fangsong (install yourself)  | Rounded as Hei; Fangsong as Song              | Rounded: the Hei fallbacks; Fangsong: the Song fallbacks                                                                         |
+
+Times New Roman and Arial are also built into macOS, so Latin letters and digits on macOS match Windows.
 
 Notes:
 
 - Fallback fonts must be installed by you. We recommend Noto Serif/Sans CJK TC and Libertinus Sans from the [Libertinus](https://github.com/alerque/libertinus) family; Libertinus Serif, the Latin Song fallback, is bundled with Typst. **Install the TC (Traditional Chinese) versions**: if only the JP, SC or other regional versions are installed, Typst may use them, and the same character will take glyph shapes that differ from Taiwanese usage.
 - Latin fonts come before CJK fonts in each list, so Latin letters and digits are set in Libertinus Serif (Song) or Libertinus Sans (Hei), and Chinese characters and full-width punctuation in the CJK font. Without Libertinus Sans, Latin letters and digits in Hei fall back to the Latin glyphs of the CJK sans-serif font. Libertinus Sans and Arial have different widths, so line breaks and page counts after fallback may differ from those on Windows.
-- Bold: `text-style` decides whether to apply [cuti](https://typst.app/universe/package/cuti) fake bold from the first CJK font in the list, not from the font actually used. In the default lists the first CJK font is PMingLiU or a similar font without a bold face, so when the text falls back to a font with a real bold face, such as Noto, fake bold is still added on top and bold text comes out slightly heavier. For precise control, define your own font list (see [Overriding fonts](#overriding-fonts)) with the CJK font you want in the first CJK position.
+- Bold: `text-style` decides whether to apply [cuti](https://typst.app/universe/package/cuti) fake bold from the first CJK font in the list, not from the font actually used. In the default lists the first CJK font is PMingLiU or a similar font without a bold face, so when the text falls back to a font with a real bold face, such as Noto, fake bold is still added on top and bold text comes out slightly heavier. With `USE_MAC=1`, the first CJK Song font is Songti TC, which has a real bold face, so it is used; Heiti TC has only Light and Medium and BiauKaiTC a single weight, so they still get fake bold. For precise control, define your own font list (see [Overriding fonts](#overriding-fonts)) with the CJK font you want in the first CJK position.
 - The fallback lists are based on the family names common on each platform; not every platform has been tested. If your fonts have different names, define your own list or open an issue in the repository.
 
 ### Compile commands
@@ -167,27 +169,36 @@ typst w file.typ --input USE_WIN=1
 ```
 
 ```sh
+# macOS
+typst c file.typ --input USE_MAC=1
+typst w file.typ --input USE_MAC=1
+```
+
+```sh
 # Linux
 typst c file.typ --input USE_LINUX=1
 typst w file.typ --input USE_LINUX=1
 ```
 
-The flag value can be `1` or `true`. Without either flag, the full lists above are kept (with warnings for missing fonts); setting both is an error. The fonts used in each mode are:
+The flag value can be `1` or `true`. Without any flag, the full lists above are kept (with warnings for missing fonts); setting more than one is an error. The fonts used in each mode are:
 
-| Use                       | `USE_WIN=1`                                   | `USE_LINUX=1`                                       |
-| ------------------------- | --------------------------------------------- | --------------------------------------------------- |
-| Body text (Song)          | Times New Roman, PMingLiU, Libertinus Serif   | Libertinus Serif, Noto Serif CJK TC                 |
-| Headings (Hei)            | Arial, Microsoft JhengHei UI                  | Libertinus Sans, Noto Sans CJK TC                   |
-| Quotes and captions (Kai) | Times New Roman, DFKai-SB, Libertinus Serif   | Libertinus Serif, TW-MOE-Std-Kai, Noto Serif CJK TC |
-| Rounded and Fangsong      | Preferred font (install yourself), then as Hei or Song | Preferred font (install yourself), then as Hei or Song |
+| Use                       | `USE_WIN=1`                                   | `USE_MAC=1`                                             | `USE_LINUX=1`                                       |
+| ------------------------- | --------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------- |
+| Body text (Song)          | Times New Roman, PMingLiU, Libertinus Serif   | Times New Roman, Songti TC, Libertinus Serif            | Libertinus Serif, Noto Serif CJK TC                 |
+| Headings (Hei)            | Arial, Microsoft JhengHei UI                  | Arial, Heiti TC                                         | Libertinus Sans, Noto Sans CJK TC                   |
+| Quotes and captions (Kai) | Times New Roman, DFKai-SB, Libertinus Serif   | Times New Roman, BiauKaiTC, Libertinus Serif, Songti TC | Libertinus Serif, TW-MOE-Std-Kai, Noto Serif CJK TC |
+| Rounded and Fangsong      | Preferred font (install yourself), then as Hei or Song | Preferred font (install yourself), then as Hei or Song | Preferred font (install yourself), then as Hei or Song |
 
-Libertinus Serif is bundled with Typst and never causes a warning, so both modes keep it. These settings also apply to every template that imports yuhina, such as flamegold and bluemagpie.
+Libertinus Serif is bundled with Typst and never causes a warning, so every mode keeps it. These settings also apply to every template that imports yuhina, such as flamegold and bluemagpie.
 
 Notes:
 
-- The operating system is not detected automatically; you must add the flag yourself. Using `USE_LINUX` on Windows, or `USE_WIN` on Linux, leaves no usable fallback because the fonts are missing. macOS support is not planned for now, so there is no flag for it.
+- The operating system is not detected automatically; you must add the flag yourself. Using `USE_LINUX` on Windows, or `USE_WIN` on Linux, leaves no usable fallback because the fonts are missing.
+- BiauKaiTC, the Kai font for `USE_MAC=1`, is not preinstalled. Open Font Book, search for "BiauKai" and download it. Until then, you get one warning and Kai text is set in Songti TC. After downloading, run `typst fonts | grep -i -E "biaukai|songti|heiti"` in Terminal to check that Typst finds all three fonts.
+- `USE_MAC=1` does not use PingFang TC: since macOS 15, the built-in PingFang is stored in Apple's own hvgl format, which Typst cannot read, and the standard-format version that Font Book offered for download is gone in macOS 26.
+- The same document uses different Chinese fonts on Windows and macOS (PMingLiU and Songti TC differ in widths and glyphs), so line breaks and page counts may differ. When several people work on one document, each can preview locally, and one person compiles the final version.
 - `USE_LINUX=1` assumes that Libertinus Sans, Noto Serif CJK TC, Noto Sans CJK TC and TW-MOE-Std-Kai are installed (preferably the TC versions, see above). Missing fonts still cause warnings, and no other fallback is tried. If you installed Source Han, TW-Kai or similar fonts instead, do not set the flag, or define your own lists with the `fonts` parameter of `common-style`.
-- Both modes drop the font-level fallback for missing glyphs: for example, a character missing from PMingLiU is no longer taken from Noto. Typst also has a global fallback that does not follow the lists, but this project has not verified its results for rare characters; please check them yourself.
+- Every mode drops the font-level fallback for missing glyphs: for example, a character missing from PMingLiU is no longer taken from Noto. Typst also has a global fallback that does not follow the lists, but this project has not verified its results for rare characters; please check them yourself.
 - The preferred Rounded and Fangsong fonts (TaiwanPearl, Zhuque Fangsong) always have to be installed by you; using `font-yuan` or `font-fsong` without them still causes warnings.
 - Lists you define with the `fonts` parameter of `common-style` or the `font` parameter of the individual style functions are not affected.
 - Live previews in editors such as tinymist need the same `--input` in their own settings, or the preview still shows the warnings.

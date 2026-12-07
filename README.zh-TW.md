@@ -4,7 +4,7 @@
 
 臺灣繁體中文文件的共通排版基礎，供 [Typst](https://typst.app/) 檔案匯入。相對於其它中文排版套件，本專案之特色在於：預設——
 
-1. 優先使用臺版 Windows （臺灣最普及的作業系統）內建的新細明體、標楷體、微軟正黑體等字型；在其他環境自動降級為開放授權字型。
+1. 優先使用臺版 Windows （臺灣最普及的作業系統）內建的新細明體、標楷體、微軟正黑體等字型；在 macOS 改用系統內建的宋體-繁、黑體-繁等字型，在其他環境自動降級為開放授權字型。
 2. 標題採臺灣文書處理常用的「壹、一、(一)」六層編號，交互參照輸出完整路徑，如「見壹、二、(三)」。
 
 另提供行內樣式函式、作者與標題區塊，以及可個別套用的排版規則（頁面、段落、註腳、清單、圖說等）。
@@ -31,7 +31,7 @@
 
 完整範例見 [`examples/basic.typ`](examples/basic.typ)。
 
-在 Windows 上編譯時建議加上 `--input USE_WIN=1`，Linux 上加上 `--input USE_LINUX=1`，以免出現大量缺字型的警告（見[編譯指令](#編譯指令)）：
+在 Windows 上編譯時建議加上 `--input USE_WIN=1`，macOS 上加上 `--input USE_MAC=1`，Linux 上加上 `--input USE_LINUX=1`，以免出現大量缺字型的警告（見[編譯指令](#編譯指令)）：
 
 ```powershell
 typst compile file.typ --input USE_WIN=1
@@ -140,20 +140,22 @@ typst compile file.typ --input USE_WIN=1
 
 ## 字型降級
 
-Linux 等非 Windows 環境通常沒有上述字型（本套件暫無支援 macOS 的規劃，故降級清單不含 Songti TC, PingFang TC 等 macOS 專有字型）。每組字型（`font-song`、`font-hei`、`font-kai`、`font-yuan`、`font-fsong`）都是一份依優先順序排列的清單，Typst 會逐字形挑選第一個已安裝且含有該字形的字型；找不到的字型會略過，但每個找不到的家族都會顯示一則 `unknown font family` 警告（不影響輸出；避免警告的方法見[編譯指令](#編譯指令)）。因此在缺字型的環境，會依下表順序降級：
+macOS 與 Linux 通常沒有上述 Windows 中文字型。macOS 改用系統內建的宋體-繁（Songti TC）與黑體-繁（Heiti TC），Linux 則改用需自行安裝的降級字型。每組字型（`font-song`、`font-hei`、`font-kai`、`font-yuan`、`font-fsong`）都是一份依優先順序排列的清單，Typst 會逐字形挑選第一個已安裝且含有該字形的字型；找不到的字型會略過，但每個找不到的家族都會顯示一則 `unknown font family` 警告（不影響輸出；避免警告的方法見[編譯指令](#編譯指令)）。因此在缺字型的環境，會依下表順序降級：
 
-| 用途               | 優先（Windows／Office）                    | 降級字型                                                                                                     |
-| ------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| 內文（宋體）       | Times New Roman、新細明體（PMingLiU）      | Libertinus Serif（Typst 內建）；Noto Serif CJK TC、Source Han Serif TC、Noto Serif TC                        |
-| 標題（黑體）       | Arial、Microsoft JhengHei UI               | Libertinus Sans；Noto Sans CJK TC、Source Han Sans TC、Noto Sans TC                                          |
-| 引用、圖說（楷體） | Times New Roman、標楷體（DFKai-SB）        | 拉丁同宋體；TW-MOE-Std-Kai（教育部標準楷書）、TW-Kai（全字庫正楷體）、LXGW WenKai TC；皆無時改用宋體降級字型 |
-| 圓體、仿宋         | TaiwanPearl、Zhuque Fangsong（需自行安裝） | 圓體同黑體降級字型；仿宋同宋體降級字型                                                                       |
+| 用途               | 優先（Windows／Office）                    | 其次（macOS）                        | 降級字型                                                                                                     |
+| ------------------ | ------------------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| 內文（宋體）       | Times New Roman、新細明體（PMingLiU）      | 宋體-繁（Songti TC）                 | Libertinus Serif（Typst 內建）；Noto Serif CJK TC、Source Han Serif TC、Noto Serif TC                        |
+| 標題（黑體）       | Arial、Microsoft JhengHei UI               | 黑體-繁（Heiti TC）                  | Libertinus Sans；Noto Sans CJK TC、Source Han Sans TC、Noto Sans TC                                          |
+| 引用、圖說（楷體） | Times New Roman、標楷體（DFKai-SB）        | 標楷體（BiauKaiTC，需在字體簿下載）  | 拉丁同宋體；TW-MOE-Std-Kai（教育部標準楷書）、TW-Kai（全字庫正楷體）、LXGW WenKai TC；皆無時改用宋體 |
+| 圓體、仿宋         | TaiwanPearl、Zhuque Fangsong（需自行安裝） | 圓體同黑體；仿宋同宋體               | 圓體同黑體降級字型；仿宋同宋體降級字型                                                                       |
+
+Times New Roman 與 Arial 在 macOS 上也是內建字型，所以 macOS 的拉丁字母與數字與 Windows 相同。
 
 注意事項：
 
 - 降級字型需自行安裝。建議安裝 Noto Serif／Sans CJK TC 與 [Libertinus](https://github.com/alerque/libertinus) 家族的 Libertinus Sans；拉丁宋體的降級字型 Libertinus Serif 由 Typst 內建，不必另外安裝。**請安裝「TC」（繁體中文）版本**：若只有 JP、SC 等其他地區版本，Typst 可能改用它們，同一個漢字的字形會與臺灣用字不同。
 - 清單中的拉丁字型排在 CJK 字型之前，所以拉丁字母與數字由 Libertinus Serif（宋體）或 Libertinus Sans（黑體）呈現，漢字與全形標點由 CJK 字型呈現。未安裝 Libertinus Sans 時，黑體的拉丁字母與數字改由 CJK 黑體字型自帶的拉丁字形呈現。Libertinus Sans 與 Arial 的字寬不同，因此降級後的換行與頁數可能與 Windows 上的結果有差異。
-- 粗體：`text-style` 以清單中第一個 CJK 字型判斷是否使用 [cuti](https://typst.app/universe/package/cuti) 偽粗體，而不是實際使用的字型。預設清單的第一個 CJK 字型是新細明體等，沒有粗體，因此降級到有真粗體的 Noto 等字型時，仍會再疊加偽粗體，粗體會略粗。需要精確控制時，請自訂字型清單（見[覆寫字型](#覆寫字型)），把要用的 CJK 字型排在第一個 CJK 位置。
+- 粗體：`text-style` 以清單中第一個 CJK 字型判斷是否使用 [cuti](https://typst.app/universe/package/cuti) 偽粗體，而不是實際使用的字型。預設清單的第一個 CJK 字型是新細明體等，沒有粗體，因此降級到有真粗體的 Noto 等字型時，仍會再疊加偽粗體，粗體會略粗。`USE_MAC=1` 時，宋體的第一個 CJK 字型是有真粗體的 Songti TC，使用真粗體；黑體-繁只有細體與中黑、標楷體只有一種粗細，所以仍用偽粗體。需要精確控制時，請自訂字型清單（見[覆寫字型](#覆寫字型)），把要用的 CJK 字型排在第一個 CJK 位置。
 - 降級字型清單依各平臺的常見家族名稱整理，並非每個平臺都逐一實測。若您的環境字型名稱不同，請自訂字型清單，或在 repo 開 issue。
 
 ### 編譯指令
@@ -167,27 +169,36 @@ typst w file.typ --input USE_WIN=1
 ```
 
 ```sh
+# macOS
+typst c file.typ --input USE_MAC=1
+typst w file.typ --input USE_MAC=1
+```
+
+```sh
 # Linux
 typst c file.typ --input USE_LINUX=1
 typst w file.typ --input USE_LINUX=1
 ```
 
-旗標的值可為 `1` 或 `true`。兩者皆不設定時，保留上表的完整清單（缺字型時會有警告）；同時設定會報錯。各模式實際使用的字型如下：
+旗標的值可為 `1` 或 `true`。都不設定時，保留上表的完整清單（缺字型時會有警告）；同時設定兩個以上會報錯。各模式實際使用的字型如下：
 
-| 用途               | `USE_WIN=1`                                 | `USE_LINUX=1`                                       |
-| ------------------ | ------------------------------------------- | --------------------------------------------------- |
-| 內文（宋體）       | Times New Roman、新細明體、Libertinus Serif | Libertinus Serif、Noto Serif CJK TC                 |
-| 標題（黑體）       | Arial、Microsoft JhengHei UI                | Libertinus Sans、Noto Sans CJK TC                   |
-| 引用、圖說（楷體） | Times New Roman、標楷體、Libertinus Serif   | Libertinus Serif、TW-MOE-Std-Kai、Noto Serif CJK TC |
-| 圓體、仿宋         | 首選字型（需自行安裝）加上同黑體、宋體      | 首選字型（需自行安裝）加上同黑體、宋體              |
+| 用途               | `USE_WIN=1`                                 | `USE_MAC=1`                                            | `USE_LINUX=1`                                       |
+| ------------------ | ------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------- |
+| 內文（宋體）       | Times New Roman、新細明體、Libertinus Serif | Times New Roman、Songti TC、Libertinus Serif           | Libertinus Serif、Noto Serif CJK TC                 |
+| 標題（黑體）       | Arial、Microsoft JhengHei UI                | Arial、Heiti TC                                        | Libertinus Sans、Noto Sans CJK TC                   |
+| 引用、圖說（楷體） | Times New Roman、標楷體、Libertinus Serif   | Times New Roman、BiauKaiTC、Libertinus Serif、Songti TC | Libertinus Serif、TW-MOE-Std-Kai、Noto Serif CJK TC |
+| 圓體、仿宋         | 首選字型（需自行安裝）加上同黑體、宋體      | 首選字型（需自行安裝）加上同黑體、宋體                 | 首選字型（需自行安裝）加上同黑體、宋體              |
 
-Libertinus Serif 由 Typst 內建，不會產生警告，所以兩種模式都保留。這些設定對所有匯入 yuhina 的模板（如 flamegold、bluemagpie）一併生效。
+Libertinus Serif 由 Typst 內建，不會產生警告，所以各模式都保留。這些設定對所有匯入 yuhina 的模板（如 flamegold、bluemagpie）一併生效。
 
 注意：
 
-- 不會自動偵測作業系統，須自己加上旗標。在 Windows 上用 `USE_LINUX`，或在 Linux 上用 `USE_WIN`，都會因缺字型而沒有可用的降級。本套件暫無支援 macOS 之規劃，未設定對應的旗標。
+- 不會自動偵測作業系統，須自己加上旗標。在 Windows 上用 `USE_LINUX`，或在 Linux 上用 `USE_WIN`，都會因缺字型而沒有可用的降級。
+- `USE_MAC=1` 的標楷體（BiauKaiTC）不是預先安裝的字型，請先打開「字體簿」（Font Book），搜尋「BiauKai」並下載。沒有下載時會有一則警告，楷體改以 Songti TC 呈現。下載後可在終端機執行 `typst fonts | grep -i -E "biaukai|songti|heiti"`，確認 Typst 找得到這三個字型。
+- `USE_MAC=1` 不使用蘋方（PingFang TC）：macOS 15 起，系統內建的蘋方改以 Apple 自訂的 hvgl 格式儲存，Typst 無法讀取；可在字體簿下載的標準格式版本，在 macOS 26 也已移除。
+- 同一份文件在 Windows 與 macOS 上使用的中文字型不同（新細明體與宋體-繁的字寬、字形都不同），換行與頁數可能有差異。多人協作時，可各自在本機預覽，交稿時統一由一個人編譯。
 - `USE_LINUX=1` 要求您已安裝 Libertinus Sans、Noto Serif CJK TC、Noto Sans CJK TC 與 TW-MOE-Std-Kai（建議安裝「TC」版本，見上）；缺少的字型仍會警告，也不會再改用其他降級字型。若您安裝的是 Source Han 或 TW-Kai 等同類字型，請不要加旗標，或以 `common-style` 的 `fonts` 參數自訂清單。
-- 兩種模式都少了字型層級的補字：例如新細明體缺字時，不會再改用 Noto 補字。Typst 另有不依清單的全域補字機制，惟本專案未驗證罕用字的結果，請自行確認。
+- 各模式都少了字型層級的補字：例如新細明體缺字時，不會再改用 Noto 補字。Typst 另有不依清單的全域補字機制，惟本專案未驗證罕用字的結果，請自行確認。
 - 圓體與仿宋的首選字型（TaiwanPearl、Zhuque Fangsong）本來就需要自行安裝，沒安裝而使用 `font-yuan`、`font-fsong` 時仍會警告。
 - 以 `common-style` 的 `fonts` 參數或個別樣式函式的 `font` 參數自訂的清單不受影響。
 - tinymist 等編輯器的即時預覽需另外在其設定中傳入同一個 `--input`，否則預覽仍會顯示警告。
