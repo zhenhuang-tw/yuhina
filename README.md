@@ -215,8 +215,36 @@ Notes:
 - Every mode drops the font-level fallback for missing glyphs: for example, a character missing from PMingLiU is no longer taken from Noto. Typst also has a global fallback that does not follow the lists, but this project has not verified its results for rare characters; please check them yourself.
 - The preferred Rounded and Fangsong fonts (TaiwanPearl, Zhuque Fangsong) always have to be installed by you; using `font-yuan` or `font-fsong` without them still causes warnings.
 - Lists you define with the `fonts` parameter of `common-style` or the `font` parameter of the individual style functions are not affected.
-- Live previews in editors such as tinymist need the same `--input` in their own settings, or the preview still shows the warnings.
+- Live previews in editors such as tinymist need the same `--input` in their own settings, or the preview still shows the warnings. See "Editor settings" below.
 - The Typst web app is not covered here; its warnings can be dismissed in the interface.
+
+#### Editor settings
+
+For previews in [tinymist](https://github.com/Myriad-Dreamin/tinymist), pass the flag in its `typstExtraArgs`. The examples use Windows; on macOS or Linux use `USE_MAC=1` or `USE_LINUX=1`. Restart the language server after changing the setting.
+
+Zed (`settings.json`):
+
+```json
+{
+  "lsp": {
+    "tinymist": {
+      "initialization_options": {
+        "typstExtraArgs": ["--input", "USE_WIN=1"]
+      }
+    }
+  }
+}
+```
+
+VS Code (`settings.json`):
+
+```json
+{
+  "tinymist.typstExtraArgs": ["--input", "USE_WIN=1"]
+}
+```
+
+`settings.json` can be your user settings or a file in the project folder (`.zed/settings.json` in Zed, `.vscode/settings.json` in VS Code). When people on different operating systems share a project, put the flag in each person's user settings rather than in a settings file committed to the project.
 
 ### Optional fonts: Rounded and Fangsong
 

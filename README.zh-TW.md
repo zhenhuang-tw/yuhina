@@ -215,8 +215,36 @@ Libertinus Serif 由 Typst 內建，不會產生警告，所以各模式都保�
 - 各模式都少了字型層級的補字：例如新細明體缺字時，不會再改用 Noto 補字。Typst 另有不依清單的全域補字機制，惟本專案未驗證罕用字的結果，請自行確認。
 - 圓體與仿宋的首選字型（TaiwanPearl、Zhuque Fangsong）本來就需要自行安裝，沒安裝而使用 `font-yuan`、`font-fsong` 時仍會警告。
 - 以 `common-style` 的 `fonts` 參數或個別樣式函式的 `font` 參數自訂的清單不受影響。
-- tinymist 等編輯器的即時預覽需另外在其設定中傳入同一個 `--input`，否則預覽仍會顯示警告。
+- tinymist 等編輯器的即時預覽需另外在其設定中傳入同一個 `--input`，否則預覽仍會顯示警告。設定方式見下方「編輯器設定」。
 - Typst web app 不在此處理；其警告可在介面中手動關閉。
+
+#### 編輯器設定
+
+以 [tinymist](https://github.com/Myriad-Dreamin/tinymist) 預覽時，在其 `typstExtraArgs` 傳入旗標。下例為 Windows，macOS、Linux 請改為 `USE_MAC=1`、`USE_LINUX=1`。修改後請重新啟動語言伺服器。
+
+Zed（`settings.json`）：
+
+```json
+{
+  "lsp": {
+    "tinymist": {
+      "initialization_options": {
+        "typstExtraArgs": ["--input", "USE_WIN=1"]
+      }
+    }
+  }
+}
+```
+
+VS Code（`settings.json`）：
+
+```json
+{
+  "tinymist.typstExtraArgs": ["--input", "USE_WIN=1"]
+}
+```
+
+`settings.json` 可放在使用者設定，或放在專案資料夾內（Zed 為 `.zed/settings.json`，VS Code 為 `.vscode/settings.json`）。多人協作且作業系統不同時，旗標請放在各自的使用者設定，不要提交到專案的設定檔。
 
 ### 選用字型：圓體與仿宋
 
