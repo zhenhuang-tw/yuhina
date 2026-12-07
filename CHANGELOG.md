@@ -24,6 +24,7 @@ Changes in how a document looks, such as a different fallback font or heading nu
 
 ### Changed
 
+- **Breaking (output):** `ref-style` now prints references to footnotes as "註" plus the note's number, e.g. `@fn` gives "註5" and `@fn[前揭註]` gives "前揭註5", instead of Typst's superscript marker, which reads like another footnote in Chinese text. Moved from flamegold so that every template gets it.
 - Without a flag, the font lists now include Songti TC, Heiti TC and BiauKaiTC after the Windows fonts and before the Linux fallbacks, so documents on macOS use these fonts. On Windows and Linux without a flag, each causes one more `unknown font family` warning.
 - Songti TC counts as a CJK font with a real bold face, so it gets no fake bold when it is the first CJK font in the list.
 

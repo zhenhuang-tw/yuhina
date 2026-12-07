@@ -189,16 +189,26 @@
   body
 }
 
-// 交互參照：@label 指向採 yuhina 編號的標題時，輸出完整層級路徑，例如「壹、二、(三)」；
-// 以 @label[見] 傳入的補充文字會接在路徑前面。
-// 是否有「Ch. 1」一層，由該標題的編號函式判斷，不必另行指定 large。
+// 交互參照：
+//   - @label 指向採 yuhina 編號的標題時，輸出完整層級路徑，例如「壹、二、(三)」；
+//     以 @label[見] 傳入的補充文字會接在路徑前面。
+//     是否有「Ch. 1」一層，由該標題的編號函式判斷，不必另行指定 large。
+//   - @label 指向註腳時，輸出「註」加上該註的編號，例如「註5」；@label[前揭註] 以方括號
+//     內容取代「註」。編號依該註的 numbering 輸出（星號註輸出「註**」）。
+//     Typst 預設輸出上標的註號，在中文行文中容易誤認為另一個註腳。
 // 在 heading-style 之後自訂編號的標題（如 set heading(numbering: "1.1")）、頁碼參照
 // ref(form: "page") 與其餘參照（含文獻引用）原樣交回，採 Typst 預設的格式。
 #let ref-style(body) = {
   show ref: it => {
     if it.form != "normal" { return it }
     let el = it.element
-    if el == none or el.func() != heading { return it }
+    if el == none { return it }
+    if el.func() == footnote {
+      let supplement = if it.supplement == auto { [註] } else { it.supplement }
+      let number = numbering(el.numbering, ..counter(footnote).at(el.location()))
+      return link(el.location(), [#supplement#number])
+    }
+    if el.func() != heading { return it }
     let large = if el.numbering == heading-numbering { false } else if el.numbering == heading-numbering-large {
       true
     } else { return it }
