@@ -248,27 +248,57 @@
 //            song 用於內文與註腳，hei 用於標題與註腳編號，kai 用於區塊引用與圖說。
 //            若要保留預設的降級順序，只在前面加字型：("My Font", ..font-song)。
 //            title-block 與 inquote 不經過 common-style，請另以各自的 font 參數指定。
+//   - page、text、par、footnote、heading: 轉交給同名規則的其他參數，例如
+//            par: (first-line-indent: 2em)、footnote: (size: 9pt, line-height: 12pt)。
+//            字型一律經由 fonts 指定（footnote 的 label-font 除外），large 經由 large 指定，
+//            所以這些 dictionary 不收 font 與 large；寫了不接受的鍵會直接報錯。
+//            衍生模板因此不必為了調整參數而自行重寫上列的套用順序。
 // ============================================================
-#let common-style(title: "", authors: (), large: false, fonts: (:), body) = {
-  for key in fonts.keys() {
+#let common-style(
+  title: "",
+  authors: (),
+  large: false,
+  fonts: (:),
+  page: (:),
+  text: (:),
+  par: (:),
+  footnote: (:),
+  heading: (:),
+  body,
+) = {
+  // 檢查轉交的參數：必須是 dictionary，且只含該規則接受的鍵
+  let check(name, options, allowed) = {
     assert(
-      key in ("song", "hei", "kai"),
-      message: "common-style: unknown key `" + key + "` in fonts; expected song, hei or kai",
+      type(options) == dictionary,
+      message: "common-style: " + name + " must be a dictionary, e.g. " + name + ": (" + allowed.first() + ": ...)",
     )
+    for key in options.keys() {
+      assert(
+        key in allowed,
+        message: "common-style: unknown key `" + key + "` in " + name + "; expected " + allowed.join(", "),
+      )
+    }
   }
+  check("fonts", fonts, ("song", "hei", "kai"))
+  check("page", page, ("paper", "margin"))
+  check("text", text, ("size",))
+  check("par", par, ("first-line-indent", "leading", "spacing"))
+  check("footnote", footnote, ("label-font", "size", "line-height"))
+  check("heading", heading, ("weight", "sizes"))
+
   let song = fonts.at("song", default: font-song)
   let hei = fonts.at("hei", default: font-hei)
   let kai = fonts.at("kai", default: font-kai)
 
   show: document-style.with(title: title, authors: authors)
-  show: page-style
-  show: text-style.with(font: song)
-  show: par-style
+  show: page-style.with(..page)
+  show: text-style.with(font: song, ..text)
+  show: par-style.with(..par)
   show: quote-style.with(font: kai)
   show: list-style
   show: figure-style.with(font: kai)
-  show: footnote-style.with(font: song, label-font: hei)
-  show: heading-style.with(font: hei, large: large)
+  show: footnote-style.with(font: song, label-font: hei, ..footnote)
+  show: heading-style.with(font: hei, large: large, ..heading)
   show: ref-style
   body
 }

@@ -78,6 +78,18 @@ Parameters of `common-style`:
 | `authors` | `()`    | Authors in the PDF metadata, in the same format as for `title-block`                             |
 | `large`   | `false` | Whether to add a top level "Ch. 1" above the other levels, for long documents split into chapters |
 | `fonts`   | `(:)`   | Font overrides, see [Overriding fonts](#overriding-fonts)                                        |
+| `page`, `text`, `par`, `footnote`, `heading` | `(:)` | Further parameters passed on to the rule of the same name (`page-style` and so on), see below |
+
+The contents of the five dictionaries `page`, `text`, `par`, `footnote` and `heading` are passed unchanged to the rule of the same name, so the keys are that rule's parameters in the table above. Fonts are always set through `fonts` (except `label-font` for footnote markers, which goes in `footnote`), and `large` through `large`; any key that is not accepted is an error. For example, a first-line indent for papers, and footnote and heading sizes required by a journal:
+
+```typ
+#show: common-style.with(
+  par: (first-line-indent: 2em, leading: 1.2em),
+  footnote: (size: 9pt, line-height: 12pt),
+  heading: (weight: "regular", sizes: (18pt, 14pt)),
+  fonts: (hei: font-kai),
+)
+```
 
 ### Other names
 

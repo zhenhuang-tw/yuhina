@@ -78,6 +78,18 @@ typst compile file.typ --input USE_WIN=1
 | `authors` | `()`    | PDF 中繼資料的作者；格式同 `title-block`                                |
 | `large`   | `false` | 是否在最上層多加一層「Ch. 1」，供分章的長篇文件使用                     |
 | `fonts`   | `(:)`   | 覆寫字型，見[覆寫字型](#覆寫字型)                                       |
+| `page`、`text`、`par`、`footnote`、`heading` | `(:)` | 轉交給同名規則（`page-style` 等）的其他參數，見下 |
+
+`page`、`text`、`par`、`footnote`、`heading` 這五個 dictionary 的內容，會原樣傳給同名的規則，可用的鍵即上表該規則的參數。字型一律經由 `fonts` 指定（只有註腳編號的 `label-font` 例外，在 `footnote` 中指定），`large` 經由 `large` 指定；寫了不接受的鍵會直接報錯。例如論文的段落首行縮排、期刊的註腳字級與標題字級：
+
+```typ
+#show: common-style.with(
+  par: (first-line-indent: 2em, leading: 1.2em),
+  footnote: (size: 9pt, line-height: 12pt),
+  heading: (weight: "regular", sizes: (18pt, 14pt)),
+  fonts: (hei: font-kai),
+)
+```
 
 ### 其他名稱
 
